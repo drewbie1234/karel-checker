@@ -1,0 +1,9 @@
+{
+  "name": "karel-checker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline checks for FANUC KAREL, TP and iPendant web panels (node part: ES3 lint and screen fit)",
+  "devDependencies": {
+    "acorn": "^8.11.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "default_project": "../../../ipendant-karel-panel",
+  "karel": "karel",
+  "tp": "tp",
+  "page": "web/PNL.STM",
+  "external_includes": ["kliotyps"],
+  "external_names": ["PG_RUNNING", "PG_PAUSED", "PG_ABORTED", "TSK_STATUS", "io_din", "io_dout"],
+  "own_registers": [140, 141, 142, 143, 144],
+  "register_consts": ["R_REQ", "R_SCR", "R_RES", "R_SEQ", "R_HB"],
+  "build_const": "BUILD_NO",
+  "version_call": "VERSION",
+  "page_consts": {"PB": "BUILD_NO", "REQ_MUL": "REQ_MUL", "REG_MAX": "REG_MAX", "IO_MAX": "IO_MAX"},
+  "result_prefix": "E_",
+  "page_result_table": "RT",
+  "message_max": 24,
+  "no_motion": true,
+  "banned_words": ["TODO", "FIXME"],
+  "response_file": "RD:RESPONSE.HTM",
+  "no_such_task_status": 7073,
+  "register_count": 200,
+  "io_count": 512
+}

@@ -1,0 +1,168 @@
+{
+ "command": "set -o pipefail; KCHECK_PROJECT={dir} KCHECK_SKIP_FIT=1 python3 -m kcheck all --config examples/panel/kcheck.json > /dev/null && cd examples/panel && KCHECK_PROJECT={dir} KCHECK_SKIP_FIT=1 python3 -m unittest discover -s tests 2>&1 | tail -20",
+ "mutations": [
+  {
+   "name": "never_run_counts_alive",
+   "file": "karel/PNL_TSK.kl",
+   "find": "    RETURN(PG_ABORTED)\n  END tsk_st",
+   "replace": "    RETURN(PG_RUNNING)\n  END tsk_st",
+   "why": "a task that is not running or paused must count as gone"
+  },
+  {
+   "name": "only_aborted_is_gone",
+   "file": "karel/PNL_TSK.kl",
+   "find": "      IF (iv = PG_RUNNING) OR (iv = PG_PAUSED) THEN\n        RETURN(iv)",
+   "replace": "      IF iv <> PG_ABORTED THEN\n        RETURN(PG_RUNNING)",
+   "why": "the original watchdog bug: a loaded, never-run program counted as alive for ever"
+  },
+  {
+   "name": "unread_status_alive_for_ever",
+   "file": "karel/PNL_TSK.kl",
+   "find": "      IF nu < TS_MAXU THEN",
+   "replace": "      IF nu > -1 THEN",
+   "why": "an unreadable status must stop counting as alive after TS_MAXU passes"
+  },
+  {
+   "name": "watchdog_tidy_misses_close",
+   "file": "karel/PNL_WDG.kl",
+   "find": "    set_r(R_SCR, SCR_CLOSE)\n    log_ln('WDG_END', ps, 0)",
+   "replace": "    log_ln('WDG_END', ps, 0)",
+   "why": "the page must learn the panel has ended"
+  },
+  {
+   "name": "confirm_not_demanded",
+   "file": "karel/PNL_ACT.kl",
+   "find": "    RETURN(act = A_MARK)",
+   "replace": "    RETURN(FALSE)",
+   "why": "KAREL must demand the confirm the page shows"
+  },
+  {
+   "name": "arm_lasts_for_ever",
+   "file": "karel/PNL_ACT.kl",
+   "find": "    ac_arm = 0                               -- an arm lasts for the next request only\n    ac_tok = 0\n",
+   "replace": "",
+   "why": "a confirm must belong to the request just before it"
+  },
+  {
+   "name": "token_checker_narrower",
+   "file": "karel/PNL_REQ.kl",
+   "find": "RETURN((arg >= 100) AND (arg <= 999))",
+   "replace": "RETURN((arg >= 101) AND (arg <= 999))",
+   "why": "the checker must accept every token the writer hands out"
+  },
+  {
+   "name": "register_range_open",
+   "file": "karel/PNL_REQ.kl",
+   "find": "CASE (2): RETURN((arg >= 1) AND (arg <= REG_MAX))",
+   "replace": "CASE (2): RETURN(arg >= 0)",
+   "why": "the checker must refuse what the page never sends"
+  },
+  {
+   "name": "busy_request_overwritten",
+   "file": "karel/PNL_REQ.kl",
+   "find": "IF (st = 0) AND (NOT rf) AND (iv = 0) THEN",
+   "replace": "IF st = 0 THEN",
+   "why": "a request still being handled must not be overwritten"
+  },
+  {
+   "name": "uninit_parameter_read",
+   "file": "karel/PNL_REQ.kl",
+   "find": "  IF UNINIT(req) THEN\n    req = ''                                 -- no parameter in the URL\n  ENDIF\n",
+   "replace": "",
+   "why": "reading an uninitialised KAREL variable stops the program"
+  },
+  {
+   "name": "status_key_missing",
+   "file": "karel/PNL_STAT.kl",
+   "find": "  put_vi('TOK', 'PNL_ACT', 'AC_TOK')\n",
+   "replace": "",
+   "why": "every key the page reads must be written"
+  },
+  {
+   "name": "robot_side_write",
+   "file": "karel/PNL_ACT.kl",
+   "find": "    GET_PORT_VAL(typ, n, v, st)\n",
+   "replace": "    GET_PORT_VAL(typ, n, v, st)\n    SET_PORT_VAL(typ, n, 1, st)\n",
+   "why": "the example actions are read-only"
+  },
+  {
+   "name": "position_text_too_short",
+   "file": "karel/PNL_ACT.kl",
+   "find": "  ac_pv : STRING[160]",
+   "replace": "  ac_pv : STRING[80]",
+   "why": "a STRING too short for its value is cut silently on the controller"
+  },
+  {
+   "name": "request_never_cleared",
+   "file": "tp/PNL_UI.ls",
+   "find": "  15:  R[140]=0 ;",
+   "replace": "  15:  R[143]=R[143] ;",
+   "why": "the launcher must free the request register"
+  },
+  {
+   "name": "tp_wrong_register",
+   "file": "tp/PNL_UI.ls",
+   "find": "  13:  IF R[140]=0,JMP LBL[20] ;",
+   "replace": "  13:  IF R[150]=0,JMP LBL[20] ;",
+   "why": "TP and KAREL must use the same registers"
+  },
+  {
+   "name": "build_number_differs",
+   "file": "karel/PNL_WDG.kl",
+   "find": "  BUILD_NO = 1",
+   "replace": "  BUILD_NO = 2",
+   "why": "one build number everywhere"
+  },
+  {
+   "name": "karel_line_too_long",
+   "file": "karel/PNL_ACT.kl",
+   "find": "PROGRAM PNL_ACT\n",
+   "replace": "PROGRAM PNL_ACT\n-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+   "why": "the translator reads only about 254 characters of a line"
+  },
+  {
+   "name": "undeclared_name",
+   "file": "karel/PNL_ACT.kl",
+   "find": "    ac_txt = 'Cancelled'",
+   "replace": "    ac_txt = cancel_txt",
+   "why": "every name declared before use"
+  },
+  {
+   "name": "page_encoder_differs",
+   "file": "web/PNL.STM",
+   "find": "function enc(act, arg) { return act * REQ_MUL + arg; }",
+   "replace": "function enc(act, arg) { return act * 10000 + arg; }",
+   "why": "writer and reader of the request code must agree"
+  },
+  {
+   "name": "result_text_missing",
+   "file": "web/PNL.STM",
+   "find": "15: 'Watchdog did not start', ",
+   "replace": "",
+   "why": "every result code needs a text on the page"
+  },
+  {
+   "name": "es3_breach",
+   "file": "web/PNL.STM",
+   "find": "function now() { return new Date().getTime(); }",
+   "replace": "function now() { return Date.now(); }",
+   "why": "the pendant browser is ES3"
+  },
+  {
+   "name": "result_text_too_long",
+   "file": "web/PNL.STM",
+   "find": "13: 'Not confirmed: press the button again'",
+   "replace": "13: 'Not confirmed: press the button again, and this time press Confirm within ten seconds of the dialogue opening'",
+   "why": "every message must fit the status line",
+   "command": "python3 -m kcheck fit {dir} examples/panel/fitcases.json"
+  },
+  {
+   "name": "status_font_too_big",
+   "file": "web/PNL.STM",
+   "find": "overflow:hidden;white-space:nowrap;font-size:14px;font-weight:bold;background:#ffffff",
+   "replace": "overflow:hidden;white-space:nowrap;font-size:19px;font-weight:bold;background:#ffffff",
+   "why": "the longest message must still fit",
+   "command": "python3 -m kcheck fit {dir} examples/panel/fitcases.json"
+  }
+ ]
+}

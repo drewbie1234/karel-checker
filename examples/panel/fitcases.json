@@ -1,0 +1,119 @@
+{
+ "page": "web/PNL.STM",
+ "w": 640,
+ "h": 360,
+ "regions": [
+  "#app",
+  "#top",
+  "#bar"
+ ],
+ "noclip": [
+  "btn",
+  "msg",
+  "title",
+  "tile",
+  "res",
+  "big",
+  "dlg"
+ ],
+ "ib_to_block": true,
+ "wait_ms": 250,
+ "cases": [
+  {
+   "name": "home",
+   "query": "demo=1&scr=home"
+  },
+  {
+   "name": "home_no_link",
+   "query": "demo=1&scr=home&conn=0"
+  },
+  {
+   "name": "home_paused",
+   "query": "demo=1&scr=home&st=UI%3AP"
+  },
+  {
+   "name": "home_not_running",
+   "query": "demo=1&scr=home&st=UI%3AG"
+  },
+  {
+   "name": "home_unread",
+   "query": "demo=1&scr=home&st=UI%3AU"
+  },
+  {
+   "name": "home_closed",
+   "query": "demo=1&scr=home&st=SCR%3A99"
+  },
+  {
+   "name": "home_mismatch",
+   "query": "demo=1&scr=home&st=AB%3A99999%3BBLD%3A1"
+  },
+  {
+   "name": "home_note_busy",
+   "query": "demo=1&scr=home&note=Not%20sent%3A%20the%20panel%20is%20busy%20or%20PNL_UI%20is%20not%20running."
+  },
+  {
+   "name": "home_note_timeout",
+   "query": "demo=1&scr=home&note=No%20answer%20to%20the%20request%3A%20is%20PNL_UI%20running%3F"
+  },
+  {
+   "name": "home_note_wdg",
+   "query": "demo=1&scr=home&note=Watchdog%20not%20running%3A%20close%20the%20panel%20and%20start%20PNL_UI%20again."
+  },
+  {
+   "name": "result_11",
+   "query": "demo=1&scr=home&st=RES%3A11"
+  },
+  {
+   "name": "result_12",
+   "query": "demo=1&scr=home&st=RES%3A12"
+  },
+  {
+   "name": "result_13",
+   "query": "demo=1&scr=home&st=RES%3A13"
+  },
+  {
+   "name": "result_14",
+   "query": "demo=1&scr=home&st=RES%3A14"
+  },
+  {
+   "name": "result_15",
+   "query": "demo=1&scr=home&st=RES%3A15"
+  },
+  {
+   "name": "result_16",
+   "query": "demo=1&scr=home&st=RES%3A16"
+  },
+  {
+   "name": "pos_empty",
+   "query": "demo=1&scr=pos"
+  },
+  {
+   "name": "pos_longest",
+   "query": "demo=1&scr=pos&st=PV%3A-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99%2C-99999.99"
+  },
+  {
+   "name": "reg_longest",
+   "query": "demo=1&scr=reg&reg=200&st=ACT%3A2%3BTXT%3AR%5B200%5D%20%3D%20-2147483648"
+  },
+  {
+   "name": "reg_real",
+   "query": "demo=1&scr=reg&reg=200&st=ACT%3A2%3BTXT%3AR%5B200%5D%20%3D%20-99999999.99"
+  },
+  {
+   "name": "io_di",
+   "query": "demo=1&scr=io&io=512&st=ACT%3A3%3BTXT%3ADI%5B512%5D%20OFF"
+  },
+  {
+   "name": "io_do",
+   "query": "demo=1&scr=io&io=512&do=1&st=ACT%3A4%3BTXT%3ADO%5B512%5D%20ON"
+  },
+  {
+   "name": "confirm",
+   "query": "demo=1&scr=confirm&st=ARM%3A5%3BTOK%3A999"
+  },
+  {
+   "name": "marker_done",
+   "query": "demo=1&scr=home&st=ACT%3A5%3BTXT%3AMarker%20written%20to%20the%20log"
+  }
+ ]
+}

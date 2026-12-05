@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1, 2026-12-05
+
+- README rewritten for GitHub, with terminal and screen-fit screenshots.
+
 ## 0.1.0, 2026-12-05
 
 First public-ready version, cleaned and generalised from a site-specific test harness.
